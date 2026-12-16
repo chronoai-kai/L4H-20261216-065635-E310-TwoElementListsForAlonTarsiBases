@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "5b5e9792f8a55491c6650df907b6123586df2c7d0aa5e018dcbbb25660af5c73",
-      "source": {
-        "revision": "13089d30441a38112286873573a87754814e5e3a",
-        "path": "README.md",
-        "sha256": "7caeba21d8dbdc50e6b76adc0cd3b32ce6c43d820109020d2d098d51fed3d8c0",
-        "authors": [
-          "Noga Alon",
-          "Nathan Linial",
-          "Roy Meshulam",
-          "Matt DeVos"
-        ],
-        "locator": "Open Problem Garden, node 152, Discussion, two-element lists",
-        "prior_credit": "Matt DeVos states the list version in Open Problem Garden. Alon, Linial and Meshulam prove the subset sum version in Corollary 3.4. Invertible column scalings and translation give the stated extension."
-      },
       "reading": {
         "en": {
           "statement": "Let $p$ be prime, $n\\ge0$ an integer and $m=(p-1)n$. Suppose $A\\in\\mathbb F_p^{n\\times m}$ and stacking $p-1$ copies of $A$ vertically gives a matrix with nonzero permanent. For all sets $X_j\\subseteq\\mathbb F_p$ of size two and all $y\\in\\mathbb F_p^n$, some $x\\in\\prod_{j=1}^m X_j$ satisfies $Ax=y$.",
@@ -38,7 +23,46 @@
           "title": "每列系数给定两个选项时表示任意向量",
           "value": "只需检验一个积和式，即可保证每列各有两个可选系数时仍能表示任意目标向量。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "An empty target uses the empty selection. In characteristic two each list is the full prime field. Singleton lists are excluded.",
+        "correspondence": {
+          "conclusion": "One vector lies in the prescribed lists simultaneously and gives every required row sum.",
+          "correspondence": "Write each pair as a starting value and that value plus a nonzero increment. Multiply each column by its increment. The permanent is multiplied by their nonzero product. Subtract the image of the starting vector from the desired output and apply Corollary 3.4 to the scaled matrix. The subset indicators select the increments to add back.",
+          "definitions": "Product indices enumerate all columns. Repeating each row across the copy index gives the stacked square matrix.",
+          "hypotheses": "The permanent is nonzero and each list has exactly two elements.",
+          "reviewer": "site-review-0gy5EW1t3-zwSR2zDwUsrZRQtubj7tMjKAIw7zngJE4",
+          "scope": "For each matrix and list family the statement ranges over every output vector.",
+          "source_statement": "The first assertion after the definition of an Alon–Tarsi basis allows arbitrary two-element sets."
+        },
+        "dependencies": "Matrix permanent, finite sums, residue rings and finite sets. No choice theorem for matrices is assumed.",
+        "domains": "Arbitrary rectangular matrices of the stated shape over a prime field, whether or not selected from a family of bases.",
+        "evidence": {
+          "audit_sha256": "3113e1589f5bcfd38cfdb8f7df521094d6a7ed715d2eee9c95a138f35e99d2f9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "60824d187d6725cbc422a2f7c7f169b93b107d6e5d8968846d742fde07b82542"
+        },
+        "nonvacuity": "In one dimension take a row of ones. The stacked permanent is the factorial of one less than the prime, which is nonzero.",
+        "preparer": "site-publication-13089d30441a38112286873573a87754814e5e3a",
+        "reviewer": "site-review-0gy5EW1t3-zwSR2zDwUsrZRQtubj7tMjKAIw7zngJE4",
+        "source_sha256": "7caeba21d8dbdc50e6b76adc0cd3b32ce6c43d820109020d2d098d51fed3d8c0",
+        "target_digest": "5b5e9792f8a55491c6650df907b6123586df2c7d0aa5e018dcbbb25660af5c73"
+      },
+      "source": {
+        "authors": [
+          "Noga Alon",
+          "Nathan Linial",
+          "Roy Meshulam",
+          "Matt DeVos"
+        ],
+        "locator": "Open Problem Garden, node 152, Discussion, two-element lists",
+        "path": "README.md",
+        "prior_credit": "Matt DeVos states the list version in Open Problem Garden. Alon, Linial and Meshulam prove the subset sum version in Corollary 3.4. Invertible column scalings and translation give the stated extension.",
+        "revision": "13089d30441a38112286873573a87754814e5e3a",
+        "sha256": "7caeba21d8dbdc50e6b76adc0cd3b32ce6c43d820109020d2d098d51fed3d8c0"
+      },
+      "state": "ready",
+      "target_digest": "5b5e9792f8a55491c6650df907b6123586df2c7d0aa5e018dcbbb25660af5c73"
     }
   }
 }
