@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "素数为二时只需一份方阵，非零条件可由可逆矩阵满足。",
+      "clause": "basis",
+      "conclusion": "非零条件是表示定理的前提，不另要求给定方块分解。",
+      "definitions": "叠放方阵的行号只读原始行部分，列号完整保留。",
+      "dependencies": "原论文引理三之三和推论三之四说明非零条件的作用。",
+      "hypotheses": "要求竖直重复后的方阵积和式在素域里非零。",
+      "nonvacuity": "一阶全一行重复后有非零阶乘，提供具体合格输入。",
+      "quantifiers": "任意素数和阶数下都要检查每个符合条件的长方矩阵。",
+      "scope_and_credit": "与选列猜想分离，任意满足条件的输入都在范围内。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "二元素域时每张列表就是全域，符合原页约定。",
+      "clause": "lists",
+      "conclusion": "每列都受限制，没有允许任意取值的自由列。",
+      "definitions": "有限子集以基数二保证两个域元素确实互异。",
+      "dependencies": "每列两选项之差非零，乘到对应列上保持积和式非零。",
+      "hypotheses": "不同列的两项列表可重合，没有跨列不交要求。",
+      "nonvacuity": "可统一选择零和一，也可在较大域选取不含零的列表。",
+      "quantifiers": "对整个列指标集上的每一种列表赋值全称量化。",
+      "scope_and_credit": "一般列表比二进制子集和多了逐列缩放与整体平移。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零维时唯一目标是空向量，由空选择实现。",
+      "clause": "target",
+      "conclusion": "选择的系数允许依赖该目标，每个目标都须可达。",
+      "definitions": "目标由原始行号到素域的函数表示，坐标数与行数一致。",
+      "dependencies": "减去所有列首选值的贡献后，仍为同一空间中的向量。",
+      "hypotheses": "没有对目标向量施加非零条件或可达性预设。",
+      "nonvacuity": "正维时既有零向量也有各坐标单位向量需要覆盖。",
+      "quantifiers": "任取全部列表后还要遍历每一个给定的目标向量。",
+      "scope_and_credit": "该量词对应原文任意输出，未限制为某个避零目标。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空位置集合只有唯一选择，所有逐列条件自动成立。",
+      "clause": "choices",
+      "conclusion": "同一组系数供所有行使用，不可按输出坐标改选。",
+      "definitions": "函数定义域是全部列位置，函数值选自相应的有限集。",
+      "dependencies": "对子集和见证包含的列选第二项，其他列选第一项。",
+      "hypotheses": "显式的逐列隶属条件实现笛卡尔积约束。",
+      "nonvacuity": "从每张列表选首项可见输入网格非空，但不保证命中目标。",
+      "quantifiers": "在所有输入和目标之后存在一个统一的列系数函数。",
+      "scope_and_credit": "原页要求找到一个向量，逐列约束恰好给出这种见证。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "输入列表取零和一时化为若干指定位置的列之和。",
+      "clause": "product",
+      "conclusion": "逐行相等和向量相等互推，整个线性映射均覆盖。",
+      "definitions": "每项是原矩阵元素乘对应列系数，有限求和给出行值。",
+      "dependencies": "已查推论三之四的二进制版本，变换后加回平移即得原式。",
+      "hypotheses": "目标和乘积同在素域内比较，不涉及提升到整数的等式。",
+      "nonvacuity": "一阶单位情形可用重复的一列取得各个剩余类。",
+      "quantifiers": "全部行在系数选定后同时检验同一个矩阵方程。",
+      "scope_and_credit": "引用明确区分论文的子集和结论与题页上的列表扩展。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "60824d187d6725cbc422a2f7c7f169b93b107d6e5d8968846d742fde07b82542",
+  "repository": "lean4human/L4H-20261216-065635-E310-TwoElementListsForAlonTarsiBases",
+  "reviewer_operation": "site-review-0gy5EW1t3-zwSR2zDwUsrZRQtubj7tMjKAIw7zngJE4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "讨论段的二元列表断言从任何满足重复行积和式条件的矩阵出发。我核对矩阵的宽度、逐列的两个选项、目标的量化顺序、共同的系数向量与所有行的积。",
+  "source_digest": "7caeba21d8dbdc50e6b76adc0cd3b32ce6c43d820109020d2d098d51fed3d8c0",
+  "target_id": "proposition"
+}

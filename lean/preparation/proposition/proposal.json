@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "if $ A $ is an AT-base",
+      "id": "basis",
+      "lean_fragment": "(Matrix.of (fun (i j : Fin (p - 1) × Fin n) => A i.2 j)).permanent ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "of size 2",
+      "id": "lists",
+      "lean_fragment": "(∀ j, (X j).card = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ y \\in {\\mathbb Z}_p^n $",
+      "id": "target",
+      "lean_fragment": "∀ y : Fin n → ZMod p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ x \\in X_1 \\times X_2 \\ldots \\times X_{(p-1)n} $",
+      "id": "choices",
+      "lean_fragment": "(∀ j, x j ∈ X j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ Ax=y $",
+      "id": "product",
+      "lean_fragment": "∀ i, ∑ j, A i j * x j = y i",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-13089d30441a38112286873573a87754814e5e3a",
+  "reading": {
+    "en": {
+      "contribution": "A single permanent test guarantees solvability for every target even when the two allowed values vary by column.",
+      "credit": "Matt DeVos states the list version in Open Problem Garden. Alon, Linial and Meshulam prove the subset sum version in Corollary 3.4. Invertible column scalings and translation give the stated extension.",
+      "motivation": "The familiar subset sum problem uses the same binary choices in every coordinate.",
+      "statement": "Let $p$ be prime, $n\\ge0$ an integer and $m=(p-1)n$. Suppose $A\\in\\mathbb F_p^{n\\times m}$ and stacking $p-1$ copies of $A$ vertically gives a matrix with nonzero permanent. For all sets $X_j\\subseteq\\mathbb F_p$ of size two and all $y\\in\\mathbb F_p^n$, some $x\\in\\prod_{j=1}^m X_j$ satisfies $Ax=y$.",
+      "title": "Reaching every vector from two choices per column"
+    },
+    "zh": {
+      "contribution": "只需检验一个积和式，即可保证每列各有两个可选系数时仍能表示任意目标向量。",
+      "credit": "Matt DeVos 在 Open Problem Garden 中给出列表版本。Alon、Linial 和 Meshulam 在推论 3.4 中证明了子集和版本，逐列乘以非零数并平移即可推广。",
+      "motivation": "通常的子集和问题对所有列使用相同的两个系数。",
+      "statement": "设 $p$ 为素数，$n$ 为非负整数，$m=(p-1)n$。设 $A\\in\\mathbb F_p^{n\\times m}$，竖直叠放 $p-1$ 份 $A$ 得到的方阵的积和式非零。对任意二元集合 $X_j\\subseteq\\mathbb F_p$ 和任意 $y\\in\\mathbb F_p^n$，都存在 $x\\in\\prod_{j=1}^m X_j$ 满足 $Ax=y$。",
+      "title": "每列系数给定两个选项时表示任意向量"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-065635-E310-TwoElementListsForAlonTarsiBases",
+  "review_scope": {
+    "boundary_cases": "An empty target uses the empty selection. In characteristic two each list is the full prime field. Singleton lists are excluded.",
+    "correspondence": {
+      "conclusion": "One vector lies in the prescribed lists simultaneously and gives every required row sum.",
+      "correspondence": "Write each pair as a starting value and that value plus a nonzero increment. Multiply each column by its increment. The permanent is multiplied by their nonzero product. Subtract the image of the starting vector from the desired output and apply Corollary 3.4 to the scaled matrix. The subset indicators select the increments to add back.",
+      "definitions": "Product indices enumerate all columns. Repeating each row across the copy index gives the stacked square matrix.",
+      "hypotheses": "The permanent is nonzero and each list has exactly two elements.",
+      "reviewer": "site-review-0gy5EW1t3-zwSR2zDwUsrZRQtubj7tMjKAIw7zngJE4",
+      "scope": "For each matrix and list family the statement ranges over every output vector.",
+      "source_statement": "The first assertion after the definition of an Alon–Tarsi basis allows arbitrary two-element sets."
+    },
+    "dependencies": "Matrix permanent, finite sums, residue rings and finite sets. No choice theorem for matrices is assumed.",
+    "domains": "Arbitrary rectangular matrices of the stated shape over a prime field, whether or not selected from a family of bases.",
+    "nonvacuity": "In one dimension take a row of ones. The stacked permanent is the factorial of one less than the prime, which is nonzero.",
+    "preparer": "site-publication-13089d30441a38112286873573a87754814e5e3a",
+    "reviewer": "site-review-0gy5EW1t3-zwSR2zDwUsrZRQtubj7tMjKAIw7zngJE4",
+    "source_sha256": "7caeba21d8dbdc50e6b76adc0cd3b32ce6c43d820109020d2d098d51fed3d8c0",
+    "target_digest": "5b5e9792f8a55491c6650df907b6123586df2c7d0aa5e018dcbbb25660af5c73"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Noga Alon",
+      "Nathan Linial",
+      "Roy Meshulam",
+      "Matt DeVos"
+    ],
+    "locator": "Open Problem Garden, node 152, Discussion, two-element lists",
+    "path": "README.md",
+    "prior_credit": "Matt DeVos states the list version in Open Problem Garden. Alon, Linial and Meshulam prove the subset sum version in Corollary 3.4. Invertible column scalings and translation give the stated extension.",
+    "revision": "13089d30441a38112286873573a87754814e5e3a",
+    "sha256": "7caeba21d8dbdc50e6b76adc0cd3b32ce6c43d820109020d2d098d51fed3d8c0"
+  },
+  "source_digest": "7caeba21d8dbdc50e6b76adc0cd3b32ce6c43d820109020d2d098d51fed3d8c0",
+  "sources": {
+    "README.md": {
+      "sha256": "7caeba21d8dbdc50e6b76adc0cd3b32ce6c43d820109020d2d098d51fed3d8c0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Permanent\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.Data.Fintype.Prod\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.Algebra.CharP.Defs\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p n : ℕ), Nat.Prime p →\n    ∀ A : Matrix (Fin n) (Fin (p - 1) × Fin n) (ZMod p),\n    (Matrix.of (fun (i j : Fin (p - 1) × Fin n) => A i.2 j)).permanent ≠ 0 →\n    ∀ X : (Fin (p - 1) × Fin n) → Finset (ZMod p), (∀ j, (X j).card = 2) →\n    ∀ y : Fin n → ZMod p, ∃ x : (Fin (p - 1) × Fin n) → ZMod p,\n      (∀ j, x j ∈ X j) ∧ ∀ i, ∑ j, A i j * x j = y i\n",
+    "state": "preparing",
+    "target_digest": "5b5e9792f8a55491c6650df907b6123586df2c7d0aa5e018dcbbb25660af5c73"
+  },
+  "target_id": "proposition"
+}
